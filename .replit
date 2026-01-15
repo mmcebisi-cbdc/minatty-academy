@@ -1,0 +1,8 @@
+run = "npm run dev"
+entrypoint = "server.js"
+
+[nix]
+channel = "stable-23_05"
+
+[deploy]
+run = "npm start"
