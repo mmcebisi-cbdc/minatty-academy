@@ -4,17 +4,33 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --primary: #F58220; /* Cambrilearn Orange */
+  --primary-foreground: #ffffff;
+  --secondary: #003B5C; /* Cambrilearn Navy */
+  --secondary-foreground: #ffffff;
+  --accent: #FDB913; /* Brighter Yellow/Orange for accents */
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
+    /* Keeping it light/bright even in dark mode preference if user wants "bright" site, 
+       but for accessibility let's provide a dark mode that respects the brand colors 
+       OR force light mode if strictly requested "bright". 
+       For now, I will implement a dark mode but keep it tied to brand. */
     --background: #0a0a0a;
     --foreground: #ededed;
   }
@@ -23,5 +39,5 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: inherit;
 }
